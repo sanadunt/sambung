@@ -4626,7 +4626,7 @@ Item {
                         ListRow {
                             width: parent.width
                             iconPath: Icons.desktop
-                            title: qsTr("NectarLink %1").arg(AppController.version)
+                            title: qsTr("Sambung %1 (unofficial fork of NectarLink)").arg(AppController.version)
                             description: qsTr("This PC: %1").arg(AppController.deviceName)
                             Row {
                                 spacing: 8
@@ -4725,7 +4725,7 @@ Item {
                         ListRow {
                             width: parent.width
                             iconPath: Icons.download
-                            title: qsTr("NectarLink %1").arg(AppController.version)
+                            title: qsTr("Sambung %1 (unofficial fork of NectarLink)").arg(AppController.version)
                             description: AppController.updateStatus.length > 0
                                          ? AppController.updateStatus
                                          : !AppController.canUpdate

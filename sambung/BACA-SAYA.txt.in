@@ -1,0 +1,60 @@
+@NAME@ @VERSION@
+================
+
+@NAME@ adalah FORK TIDAK RESMI dari NectarLink (https://github.com/thtbee/nectarlink).
+Ini BUKAN rilis resmi NectarLink dan tidak dibuat, diperiksa, atau didukung oleh
+proyek NectarLink. Nama dan ikonnya sengaja dibedakan supaya tidak tertukar.
+
+@NAME@ is an UNOFFICIAL fork of NectarLink. It is not an official NectarLink
+release and is not endorsed by the NectarLink project.
+
+
+Apa bedanya dengan NectarLink resmi
+-----------------------------------
+Fork ini menambah beberapa hal yang belum ada di NectarLink untuk Mac:
+- mengendalikan Mac dari HP (touchpad, keyboard, presentasi);
+- layar Mac tampil di HP, bisa disentuh;
+- musik yang diputar di Mac tampil dan bisa dikontrol dari HP;
+- Deck (tombol pintas di HP untuk Mac).
+Selebihnya sama dengan NectarLink.
+
+
+Di HP pakai app apa
+-------------------
+Pakai app Android NectarLink yang RESMI. @NAME@ hanya mengganti sisi Mac;
+cara tersambung dan pairing-nya sama persis dengan NectarLink.
+
+
+Syarat
+------
+- macOS @MIN_OS@ atau lebih baru.
+- Mac Apple silicon maupun Intel (app ini universal).
+- Untuk musik Mac di HP: pasang media-control (brew install media-control).
+
+
+Membuka pertama kali
+--------------------
+App ini tidak ditandatangani Apple. Kalau macOS menolak membukanya:
+System Settings > Privacy & Security > gulir ke bawah > Open Anyway.
+
+Izin yang akan diminta macOS, sesuai fitur yang dipakai:
+- Accessibility: mengendalikan Mac dari HP dan Deck.
+- Screen & System Audio Recording: layar Mac di HP (buka ulang app sesudahnya).
+- Keychain: menyimpan kunci perangkat.
+
+
+Kalau ada masalah
+-----------------
+Jangan laporkan masalah fork ini ke proyek NectarLink: mereka tidak membuat
+build ini. Tombol "Report a problem" di dalam app masih mengarah ke proyek
+NectarLink, jadi JANGAN dipakai. Hubungi orang yang memberimu app ini.
+Tulisan "NectarLink" masih muncul di banyak tempat di dalam app; itu sisa dari
+proyek asalnya.
+
+
+Lisensi dan kode sumber
+-----------------------
+NectarLink dan fork ini berlisensi GPL-3.0-or-later (app) dan MPL-2.0 (pustaka
+inti). Kamu berhak mendapat kode sumber fork ini: minta ke orang yang memberimu
+app ini. Kode sumber NectarLink asli ada di alamat di atas.
+(C) 2026 The NectarLink contributors, dengan perubahan oleh pembuat fork.
