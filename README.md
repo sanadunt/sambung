@@ -1,3 +1,11 @@
+> [!IMPORTANT]
+> **This is Sambung, an unofficial fork of [NectarLink](https://github.com/thtbee/nectarlink).**
+> It is not an official NectarLink release and is not endorsed by the NectarLink project.
+> It adds Mac features (control the Mac from the phone, the Mac's screen and music on the phone, the Deck)
+> and still pairs with the official NectarLink Android app. See [sambung/README.md](sambung/README.md)
+> (in Indonesian) for what differs and how to build it. Please don't report problems with this fork to
+> NectarLink. Everything below is NectarLink's own README.
+
 <div align="center">
 
 <img src="assets/brand/icon.svg" alt="" width="96" height="96">
