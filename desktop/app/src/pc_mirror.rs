@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Shares the PC's display with a paired phone over `mirror` / `video` (session 0).
 //! Encodes H.264 or HEVC using Media Foundation on Windows and FFmpeg or OpenH264
-//! on Linux, and handles remote touch, keyboard, and pointer input.
+//! on Linux, and handles remote touch, keyboard, and pointer input. The Mac's
+//! own way, with ScreenCaptureKit and VideoToolbox, is in `pc_mirror_mac.rs`.
 
 #[cfg(any(windows, target_os = "linux"))]
 mod imp {
@@ -3846,7 +3847,11 @@ mod imp {
     }
 }
 
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(target_os = "macos")]
+#[path = "pc_mirror_mac.rs"]
+mod imp;
+
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 mod imp {
     #![allow(dead_code)]
 

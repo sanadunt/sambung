@@ -506,6 +506,14 @@ fn execute_action(action: &DeckAction) -> Result<(), String> {
         DeckAction::VolumeMute => win::audio::toggle_speaker_mute().map(|_| ()),
         DeckAction::MicMute => win::audio::toggle_mic_mute().map(|_| ()),
         DeckAction::LockPc => win::shell::lock(),
+        // On a Mac it opens Mission Control: every window, with the desktops
+        // (Spaces) to pick from along the top.
+        #[cfg(target_os = "macos")]
+        DeckAction::ShowDesktop => {
+            win::input::press_key("task_view", &[]);
+            Ok(())
+        }
+        #[cfg(not(target_os = "macos"))]
         DeckAction::ShowDesktop => {
             win::input::press_key("d", &[KeyMod::Win]);
             Ok(())
@@ -519,9 +527,15 @@ fn execute_action(action: &DeckAction) -> Result<(), String> {
             {
                 let _ = win::shell::take_screenshot();
             }
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(windows)]
             {
                 win::input::press_key("s", &[KeyMod::Win, KeyMod::Shift]);
+            }
+            // Shift-Command-3: the whole screen at once, saved where the
+            // Mac keeps its screenshots.
+            #[cfg(target_os = "macos")]
+            {
+                win::input::press_key("3", &[KeyMod::Win, KeyMod::Shift]);
             }
             Ok(())
         }

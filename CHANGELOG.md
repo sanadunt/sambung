@@ -8,6 +8,29 @@ change things that need a step from you, and its notes say so.
 
 ### New
 
+- **Control a Mac from the phone.** The phone's touchpad, air mouse, keyboard, voice typing and
+  presentation remote now work on a Mac, as they do on Windows and Linux. Turn on **Remote mouse,
+  keyboard & Deck** for the phone, and macOS asks once to allow NectarLink under **System
+  Settings › Privacy & Security › Accessibility**. Copy, paste and the other shortcuts use
+  Command, and the phone's Win key is Command. Touchpad gestures with three or four fingers, the
+  Gamepad aren't on the Mac yet.
+- **A Mac's screen on the phone.** **View PC screen** on the phone now shows a Mac's main screen,
+  and taps, drags, scrolling and typing on it control the Mac when **Remote mouse, keyboard &
+  Deck** is on too. Turn on **Share PC screen to phone** for the phone, and macOS asks once to
+  allow NectarLink under **System Settings › Privacy & Security › Screen & System Audio
+  Recording**; start NectarLink again after you allow it. The picture is H.264 from the Mac's own
+  encoder. A second screen, and one player's window (Play on phone), aren't on the Mac yet.
+- **The Deck on a Mac.** The phone's Deck now runs on a Mac: media and volume tiles, mic mute,
+  Show desktop (Mission Control, with the desktops to pick from), Switch window, Screenshot (the
+  whole screen at once), Lock, shortcuts, typing, opening apps and
+  links, commands and OBS Studio. Media tiles need `media-control`, as below. Shut down, restart,
+  picking the sound output and the Wi-Fi and Bluetooth switches aren't on the Mac yet.
+- **A Mac's music on the phone.** What plays on a Mac shows in the phone's Now playing, with
+  its artwork, and the phone can pause, play, skip and seek it; a call on the phone pauses it.
+  macOS keeps its Now Playing to its own apps, so this goes through
+  [media-control](https://github.com/ungive/media-control): install it with
+  `brew install media-control`, then start NectarLink again. A Mac shows one player, the app
+  that plays now.
 - **Jump to the app that's playing on this PC.** On Windows, click the artwork, the title or the
   open button of something playing on this PC, on Home or in the tray's Now playing, and the app
   that plays it (Spotify, a browser, a media player) comes to the front, or opens if it isn't

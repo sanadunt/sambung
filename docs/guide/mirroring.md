@@ -101,6 +101,7 @@ You can also view (and optionally control) your PC's desktop from your phone:
 4. **Input Gating**: Viewing the PC screen from your phone is read-only unless you have also enabled **Remote mouse, keyboard & Deck** (`remote_input`) for that phone on your PC.
 5. **Several screens**: The phone starts on the PC's main screen. When a Windows PC offers its other screens, the **Screen** button moves to the next one, and a sideways swipe with three fingers on the picture goes to the next or previous screen.
 6. **Slow connections**: On a slow link (mobile data through the relay), the PC lowers the video bitrate until the picture flows smoothly, and raises it again once the link recovers.
+7. **On a Mac**: The phone sees the Mac's main screen, in H.264. The first time, macOS asks to allow NectarLink under **System Settings › Privacy & Security › Screen & System Audio Recording**; start NectarLink again after you allow it. Controlling the Mac from the picture also needs NectarLink allowed under **Accessibility** there. On the phone, Back is Escape, Home opens Spotlight and Recents opens Mission Control.
 
 On Linux Wayland, NectarLink automatically tries the CUDA/NVENC capture path for HEVC when all active displays are on NVIDIA and GStreamer provides the required plugins (including `cudaupload` and `nvh265enc`). If the path cannot start or stops producing frames, NectarLink falls back to regular capture. No setting is required. For troubleshooting, restart NectarLink with `NECTARLINK_DISABLE_WAYLAND_NVENC=1` to skip this path.
 

@@ -494,6 +494,7 @@ fn main() {
         );
     } else if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
         build_macos_audio_loopback();
+        build_macos_screen_capture();
         build_macos_contacts();
         build_macos_share();
         build_macos_window();
@@ -504,6 +505,8 @@ fn main() {
         println!("cargo:rustc-link-lib=framework=IOKit");
         println!("cargo:rustc-link-lib=framework=ScreenCaptureKit");
         println!("cargo:rustc-link-lib=framework=CoreMedia");
+        println!("cargo:rustc-link-lib=framework=CoreVideo");
+        println!("cargo:rustc-link-lib=framework=VideoToolbox");
         println!("cargo:rustc-link-lib=framework=Foundation");
         println!("cargo:rustc-link-lib=framework=AVFoundation");
         println!("cargo:rustc-link-lib=framework=Contacts");
@@ -557,6 +560,15 @@ fn build_macos_window() {
         .flag("-fobjc-arc")
         .flag("-std=c++17")
         .compile("nectarlink_mac_window");
+}
+
+fn build_macos_screen_capture() {
+    println!("cargo::rerun-if-changed=cpp/mac_screen_capture.mm");
+    cc::Build::new()
+        .file("cpp/mac_screen_capture.mm")
+        .flag("-fobjc-arc")
+        .flag("-std=c++17")
+        .compile("nectarlink_mac_screen_capture");
 }
 
 fn build_macos_audio_loopback() {

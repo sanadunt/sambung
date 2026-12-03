@@ -120,9 +120,7 @@ pub fn start(data_dir: PathBuf, platform: Arc<dyn Platform>) -> std::io::Result<
 /// Computes the PC's advertised capabilities, advertising capture (`mirror.capture`)
 /// and input injection (`mirror.input`, `input.inject`) only when enabled for at
 /// least one paired device (or actively sharing).
-pub fn compute_capabilities(
-    #[cfg_attr(not(any(windows, target_os = "linux")), allow(unused_variables))] node: Option<&Node>,
-) -> Vec<String> {
+pub fn compute_capabilities(node: Option<&Node>) -> Vec<String> {
     let mut caps = vec![
         "pc.power".into(),
         // Another PC's clipboard lands here (#432); phones already send theirs.
@@ -143,6 +141,13 @@ pub fn compute_capabilities(
     ];
     #[cfg(target_os = "macos")]
     {
+        // The Deck's tiles press keys, change the volume and open things
+        // here; those that need what a Mac lacks answer that they can't.
+        caps.push(nectarlink_core::DECK_ACTIONS.into());
+        // What plays on this Mac, where `media-control` is there to ask.
+        if crate::win::media_sessions::is_available() {
+            caps.push("media.control".into());
+        }
         caps.push(nectarlink_core::PC_AUDIO.into());
         caps.push(nectarlink_core::STORAGE_MOUNT.into());
         caps.push(nectarlink_core::STORAGE_READ.into());
@@ -238,6 +243,31 @@ pub fn compute_capabilities(
         }
         caps.push(nectarlink_core::INPUT_GESTURES.into());
     }
+    // A Mac takes a phone's touchpad and keyboard once macOS lets this app
+    // post input (Accessibility), which it asks for when the toggle goes on.
+    // Not a controller or gestures: those aren't on the Mac yet.
+    #[cfg(target_os = "macos")]
+    if toggle_on(node, "remote_input") {
+        if crate::win::input::is_available() {
+            caps.push(nectarlink_core::INPUT_INJECT.into());
+            // The phone's touch on this Mac's screen, while it views it.
+            caps.push(nectarlink_core::MIRROR_INPUT.into());
+        } else {
+            crate::win::input::request_access();
+            watch_input_access();
+        }
+    }
+    // A Mac shows a phone its main screen once macOS lets this app record it
+    // (Screen & System Audio Recording), which it asks for when the toggle
+    // goes on. macOS usually counts the answer from the app's next start.
+    #[cfg(target_os = "macos")]
+    if toggle_on(node, nectarlink_core::PC_MIRROR_TOGGLE) || crate::pc_mirror::is_active() {
+        if crate::pc_mirror::is_capture_available() {
+            caps.push(nectarlink_core::MIRROR_CAPTURE.into());
+        } else {
+            crate::pc_mirror::request_capture_access();
+        }
+    }
     if crate::win::vcam::is_registered() {
         caps.push(nectarlink_core::WEBCAM_ADDON_VCAM.into());
     }
@@ -253,6 +283,43 @@ pub fn compute_capabilities(
         caps.push(nectarlink_protocol::messages::linux_unlock::CAP_PC.into());
     }
     caps
+}
+
+/// Whether the device toggle `toggle` (**Remote mouse, keyboard & Deck**,
+/// **Share PC screen to phone**) is on for a paired device.
+#[cfg(target_os = "macos")]
+fn toggle_on(node: Option<&Node>, toggle: &str) -> bool {
+    let Some(node) = node else { return false };
+    let Ok(devices) = node.paired_devices() else { return false };
+    devices.into_iter().any(|d| {
+        node.device_toggles(d.id)
+            .is_ok_and(|toggles| toggles.into_iter().any(|(name, on)| on && name == toggle))
+    })
+}
+
+/// Offers remote input as soon as the user allows this app under
+/// Accessibility, without a restart. Gives up after ten minutes; turning the
+/// toggle on again, or the next start, looks again.
+#[cfg(target_os = "macos")]
+fn watch_input_access() {
+    static WATCHING: AtomicBool = AtomicBool::new(false);
+    if WATCHING.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    spawn(async {
+        let mut allowed = false;
+        for _ in 0..300 {
+            tokio::time::sleep(Duration::from_secs(2)).await;
+            if crate::win::input::is_available() {
+                allowed = true;
+                break;
+            }
+        }
+        WATCHING.store(false, Ordering::SeqCst);
+        if allowed {
+            refresh_capabilities();
+        }
+    });
 }
 
 /// Recomputes and broadcasts this PC's advertised capabilities when feature toggles
@@ -856,17 +923,18 @@ mod tests {
         // Ensure unsupported features on macOS are never advertised
         assert!(caps.contains(&nectarlink_core::MIRROR_VIEW.into()), "macOS must advertise mirror.view");
         assert!(caps.contains(&nectarlink_core::MIRROR_LISTEN.into()), "macOS must advertise mirror.listen");
-        assert!(!caps.contains(&"media.control".into()), "macOS must not advertise media.control");
+        assert_eq!(
+            caps.contains(&"media.control".into()),
+            crate::win::media_sessions::is_available(),
+            "macOS must advertise media.control only when media-control is installed"
+        );
         assert_eq!(
             caps.contains(&nectarlink_core::WEBCAM_VIRTUAL.into()),
             crate::win::vcam::is_available(),
             "macOS must advertise camera.virtual only when the virtual camera extension is available"
         );
         assert!(caps.contains(&nectarlink_core::RECORDER.into()), "macOS must advertise recorder");
-        assert!(
-            !caps.contains(&nectarlink_core::DECK_ACTIONS.into()),
-            "macOS must not advertise deck.actions"
-        );
+        assert!(caps.contains(&nectarlink_core::DECK_ACTIONS.into()), "macOS must advertise deck.actions");
         assert!(
             !caps.contains(&nectarlink_core::MEDIA_STREAM.into()),
             "macOS must not advertise media.stream"
